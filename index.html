@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GreenBite — Healthy Fast Food</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --green: #4CAF50;
+      --green-dark: #388E3C;
+      --green-light: #E8F5E9;
+      --beige: #FAF8F3;
+      --white: #FFFFFF;
+      --black: #1A1A1A;
+      --gray: #555555;
+      --gray-light: #F0EFEA;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: var(--black);
+      background: var(--beige);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      background: rgba(250,248,243,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(76,175,80,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6vw;
+      height: 70px;
+    }
+
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--green);
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+    .logo span { color: var(--black); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gray);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--green); }
+
+    .nav-cta {
+      background: var(--green);
+      color: #fff !important;
+      padding: 0.5rem 1.3rem;
+      border-radius: 50px;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--green-dark) !important; color: #fff !important; }
+
+    /* ── HERO ── */
+    #accueil {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 70px;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8vw 5vw 8vw 8vw;
+      background: var(--beige);
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      width: fit-content;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero-left h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: 1.05;
+      color: var(--black);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .hero-left h1 em {
+      font-style: normal;
+      color: var(--green);
+    }
+
+    .hero-left p {
+      font-size: 1.05rem;
+      color: var(--gray);
+      line-height: 1.8;
+      max-width: 440px;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--green-dark); transform: translateY(-2px); }
+
+    .btn-outline {
+      border: 2px solid var(--black);
+      color: var(--black);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--green); color: var(--green); transform: translateY(-2px); }
+
+    .hero-right {
+      background: var(--green);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+      top: -100px; right: -100px;
+    }
+    .hero-right::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+      bottom: -50px; left: -50px;
+    }
+
+    .hero-illustration {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 3rem;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .hero-bowl {
+      font-size: 9rem;
+      display: block;
+      filter: drop-shadow(0 20px 40px rgba(0,0,0,0.2));
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #fff;
+      color: var(--green-dark);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      margin-top: 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--black);
+      color: #fff;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .stat-item {
+      padding: 2.5rem 2rem;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 2.5rem;
+      color: var(--green);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+      margin-top: 0.3rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 7rem 8vw; }
+
+    .section-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+      color: var(--black);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-body {
+      font-size: 1rem;
+      color: var(--gray);
+      line-height: 1.9;
+      max-width: 620px;
+    }
+
+    /* ── QUI SOMMES-NOUS ── */
+    #qui-sommes-nous {
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-card-main {
+      background: var(--green);
+      border-radius: 24px;
+      padding: 3rem;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-card-main::before {
+      content: '';
+      position: absolute;
+      width: 200px; height: 200px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      top: -60px; right: -60px;
+    }
+
+    .about-emoji {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .about-card-main h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .about-card-main p {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      line-height: 1.7;
+    }
+
+    .about-card-float {
+      background: var(--beige);
+      border: 2px solid var(--green-light);
+      border-radius: 16px;
+      padding: 1.5rem;
+      position: absolute;
+      bottom: -2rem;
+      right: -2rem;
+      width: 200px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+
+    .about-card-float .float-emoji { font-size: 2rem; }
+    .about-card-float p {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--black);
+      margin-top: 0.4rem;
+    }
+
+    .about-values {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .value-card {
+      background: var(--green-light);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: transform 0.2s;
+    }
+    .value-card:hover { transform: translateY(-4px); }
+
+    .value-icon {
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .value-card h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--green-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .value-card p {
+      font-size: 0.8rem;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    /* ── FEATURES ── */
+    #features {
+      background: var(--beige);
+      text-align: center;
+    }
+
+    .features-header { margin-bottom: 4rem; }
+    .features-header .section-body { margin: 0 auto; }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      text-align: left;
+      border: 1px solid rgba(76,175,80,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .feature-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(76,175,80,0.12); }
+
+    .feature-icon-wrap {
+      width: 60px; height: 60px;
+      background: var(--green-light);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .feature-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--black);
+      margin-bottom: 0.7rem;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--black);
+      color: #fff;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    #contact .section-title { color: #fff; }
+    #contact .section-body { color: rgba(255,255,255,0.6); }
+
+    .contact-info {
+      margin-top: 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .contact-icon {
+      width: 48px; height: 48px;
+      background: rgba(76,175,80,0.15);
+      border: 1px solid rgba(76,175,80,0.3);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item-text strong {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-item-text span {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .contact-form-wrap {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 2.5rem;
+    }
+
+    .contact-form-wrap h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #fff;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      color: #fff;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--green); }
+
+    .form-group textarea { height: 110px; resize: none; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--green);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      padding: 1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .form-submit:hover { background: var(--green-dark); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111;
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.85rem;
+    }
+
+    footer span { color: var(--green); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-18px); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #accueil { grid-template-columns: 1fr; }
+      .hero-right { min-height: 300px; }
+      .hero-bowl { font-size: 6rem; }
+      #qui-sommes-nous { grid-template-columns: 1fr; gap: 3rem; }
+      .about-card-float { display: none; }
+      .features-grid { grid-template-columns: 1fr; }
+      #contact { grid-template-columns: 1fr; gap: 3rem; }
+      .stats-bar { grid-template-columns: 1fr; }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+      nav { padding: 0 5vw; }
+      .nav-links { gap: 1.5rem; }
+      section { padding: 5rem 6vw; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#accueil" class="logo">Green<span>Bite</span></a>
+    <ul class="nav-links">
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#qui-sommes-nous">À propos</a></li>
+      <li><a href="#features">Nos engagements</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="accueil">
+    <div class="hero-left">
+      <div class="hero-tag">🌿 Healthy Fast Food · Alger</div>
+      <h1>Mangez <em>mieux.</em><br>Vivez mieux.</h1>
+      <p>GreenBite propose des repas frais, équilibrés et préparés à partir d'ingrédients naturels soigneusement sélectionnés auprès de producteurs locaux.</p>
+      <div class="hero-btns">
+        <a href="#qui-sommes-nous" class="btn-primary">Découvrir GreenBite</a>
+        <a href="#contact" class="btn-outline">Nous contacter</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-illustration">
+        <span class="hero-bowl">🥗</span>
+        <div class="hero-badge">🌱 100% Naturel & Local</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Ingrédients naturels</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">Local</span>
+      <span class="stat-label">Producteurs algériens</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">0</span>
+      <span class="stat-label">Additifs artificiels</span>
+    </div>
+  </div>
+
+  <!-- QUI SOMMES-NOUS -->
+  <section id="qui-sommes-nous">
+    <div class="about-visual">
+      <div class="about-card-main">
+        <span class="about-emoji">🌿</span>
+        <h3>Notre Histoire</h3>
+        <p>GreenBite est une enseigne de restauration rapide saine fondée à Alger avec l'ambition de transformer les habitudes alimentaires urbaines.</p>
+      </div>
+      <div class="about-card-float">
+        <span class="float-emoji">♻️</span>
+        <p>Engagement écologique</p>
+      </div>
+    </div>
+
+    <div class="about-content">
+      <span class="section-tag">Qui sommes-nous ?</span>
+      <h2 class="section-title">Une alternative saine à la restauration rapide</h2>
+      <p class="section-body">Notre mission est d'offrir une alternative saine à la restauration rapide traditionnelle, en combinant rapidité, qualité et respect de l'environnement.</p>
+      <p class="section-body" style="margin-top: 1rem;">Notre vision est de devenir la référence du <em>healthy food</em> en Algérie, en sensibilisant les jeunes générations à l'importance d'une alimentation équilibrée.</p>
+
+      <div class="about-values">
+        <div class="value-card">
+          <span class="value-icon">🥦</span>
+          <h4>Fraîcheur</h4>
+          <p>Des ingrédients frais sélectionnés chaque jour.</p>
+        </div>
+        <div class="value-card">
+          <span class="value-icon">🔍</span>
+          <h4>Transparence</h4>
+          <p>On sait exactement ce que vous mangez.</p>
+        </div>
+        <div class="value-card">
+          <span class="value-icon">💡</span>
+          <h4>Innovation</h4>
+          <p>Des recettes modernes et équilibrées.</p>
+        </div>
+        <div class="value-card">
+          <span class="value-icon">🌍</span>
+          <h4>Engagement écologique</h4>
+          <p>Respect de l'environnement à chaque étape.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="features-header">
+      <span class="section-tag">Nos engagements</span>
+      <h2 class="section-title">Pourquoi choisir GreenBite ?</h2>
+      <p class="section-body">Nous combinons rapidité, goût et santé pour une expérience unique dans la restauration à Alger.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon-wrap">🌿</div>
+        <h3>Frais & Naturel</h3>
+        <p>Tous nos ingrédients sont naturels, sans additifs ni conservateurs artificiels. Le goût authentique avant tout.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">⚡</div>
+        <h3>Rapide & Équilibré</h3>
+        <p>Un repas sain en quelques minutes. La santé n'a pas à être synonyme d'attente ou de compromis sur le goût.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">♻️</div>
+        <h3>Engagé & Écologique</h3>
+        <p>Producteurs locaux, emballages écologiques et démarche responsable pour un avenir plus vert.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-left">
+      <span class="section-tag">Contactez-nous</span>
+      <h2 class="section-title">On est là pour vous</h2>
+      <p class="section-body">Une question, une suggestion ou envie de collaborer ? N'hésitez pas à nous écrire.</p>
+
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-item-text">
+            <strong>Adresse</strong>
+            <span>12 Rue Didouche Mourad, Alger Centre, 16000, Algérie</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-item-text">
+            <strong>Téléphone</strong>
+            <span>+213 555 00 00 00</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-item-text">
+            <strong>Email</strong>
+            <span>contact@greenbite.dz</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-wrap">
+      <h3>Envoyez-nous un message</h3>
+      <div class="form-group">
+        <label>Nom complet</label>
+        <input type="text" placeholder="Votre nom" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="votre@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Votre message..."></textarea>
+      </div>
+      <button class="form-submit">Envoyer le message →</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 <span>GreenBite</span> · Alger, Algérie · Tous droits réservés</p>
+  </footer>
+
+</body>
+</html>
